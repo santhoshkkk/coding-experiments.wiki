@@ -25,6 +25,26 @@ Process APIs are used for managing operating system process
 * Optional to Stream
 ```List<String> filteredList = listOfOptionals.stream()
   .flatMap(Optional::stream)
-  .collect(Collectors.toList());```
+  .collect(Collectors.toList());
+```
 
 ## Java 10
+* Local variable type inference
+```
+var idToNameMap = new HashMap<Integer, String>();
+```
+* Collection.copyOf() & Map.copyOf() returns an unmodifiable list
+```
+List<Integer> copyList = List.copyOf(someIntList);
+```
+* Collectors.toUnmodifiable()
+```
+List<Integer> readOnlyEvenNumbers = someIntList.stream()
+      .filter(i -> i % 2 == 0)
+      .collect(Collectors.toUnmodifiableList());
+```
+* Optional.orElseThrow()
+Throws NoSuchElementException when optional is empty
+
+* Parallel Full GC for G1
+
