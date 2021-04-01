@@ -156,3 +156,20 @@ similar to @Data in lombok
 ### Helpful NullPointerException
 Exception will have a useful message
 
+## Java 15
+### Sealed Classes (preview)
+Control inheritance
+```
+public abstract sealed class Person
+    permits Employee, Manager {
+}
+```
+```
+public final class Employee extends Person {
+}
+
+public non-sealed class Manager extends Person {
+}
+
+any class that extends a sealed class must itself be declared sealed, non-sealed, or final.
+```
