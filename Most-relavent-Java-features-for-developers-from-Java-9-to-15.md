@@ -173,3 +173,6 @@ public non-sealed class Manager extends Person {
 
 any class that extends a sealed class must itself be declared sealed, non-sealed, or final.
 ```
+
+## References
+www.baeldung.com
