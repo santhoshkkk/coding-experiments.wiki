@@ -89,3 +89,60 @@ Hello Java 11!
 ```
 -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC 
 ```
+## Java 12
+### String.indent()
+### String.transform()
+```
+String transformed = text.transform(value ->
+      new StringBuilder(value).reverse().toString()
+    );
+```
+### File::mismatch
+```
+public static long mismatch(Path path, Path path2) throws IOException
+```
+### Teeing collector
+A composite collector
+```
+var average = Stream.of(21,-9,105)
+      .collect(Collectors.teeing(Collectors.summingDouble(i -> i), 
+        Collectors.counting(), (sum, count) -> sum / count));
+```
+
+### Switch Expressions
+```
+workingDayOrOffDay = switch (dayOfWeek) {
+    case MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY -> "Working";
+    case SATURDAY, SUNDAY -> "Off";
+};
+```
+### Pattern Matching for instanceof 
+Once instanceOf is used then it is not required to cast the variable to type
+```if (object instanceof String name) {
+    String reverse = name.reverse();
+}
+```
+
+### Introduction of yield in switch statement
+```
+var result = switch (operation) {
+        case "doubleMe" -> {
+            yield me * 2;
+        }
+        case "squareMe" -> {
+            yield me * me;
+        }
+        default -> me;
+    };
+```
+java 12 supports break which was changed in java 13, since it was a preview feature
+
+### Text Blocks
+```
+String requestJson = """
+{
+  "name" : "Santhosh"
+}
+"""
+```
+
