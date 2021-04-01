@@ -146,3 +146,13 @@ String requestJson = """
 """
 ```
 
+## Java 14
+### records
+```
+public record Employee(int id, String name) { };
+```
+similar to @Data in lombok
+
+### Helpful NullPointerException
+Exception will have a useful message
+
